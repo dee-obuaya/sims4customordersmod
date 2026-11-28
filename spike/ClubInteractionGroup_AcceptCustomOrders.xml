@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<I c="ClubInteractionGroup" i="club_interaction_group" m="clubs.club_tuning" n="DeeSimmer:CustomOrders_ClubInteractionGroup_AcceptCustomOrders" s="15552207156421105321">
+  <!-- SPIKE: no interactions yet. We only want to see whether the activity appears in the business setup screen. -->
+  <L n="affordances" />
+  <E n="category">OTHER</E>
+  <!-- SPIKE: no icon yet (category_icon left out on purpose). -->
+  <T n="child_safe">False</T>
+  <T n="teen_safe">True</T>
+  <T n="club_bucks_reward">0</T>
+  <T n="club_rule">False</T>
+  <T n="is_targeted">False</T>
+  <T n="name">0x13194051<!--Accept Custom Orders--></T>
+  <T n="tooltip_template">0x13194051<!--Accept Custom Orders--></T>
+  <T n="tooltip_template_negative">0x55807B04<!--Don't Accept Custom Orders--></T>
+  <T n="small_business_customer_rule">True</T>
+  <L n="small_business_customer_tooltip">
+    <U>
+      <E n="key">BASE_GAME</E>
+      <L n="value">
+        <T>0xBE8D2761<!--Customer tooltip--></T>
+      </L>
+    </U>
+  </L>
+  <T n="small_business_employee_rule">False</T>
+</I>

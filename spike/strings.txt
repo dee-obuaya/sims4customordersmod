@@ -1,0 +1,5 @@
+String table entries (English). Key -> Text
+
+0x13194051  Accept Custom Orders
+0x55807B04  Don't Accept Custom Orders
+0xBE8D2761  Customers can place custom orders, like a cake for a special occasion, and come back to pick them up on a later day.

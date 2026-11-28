@@ -16,10 +16,14 @@ VERSION = "0.0.1"
 mod_root = get_mod_root(__file__, depth=2)
 logger = Logger("CustomOrders", mod_root, "custom_orders.log", version=VERSION)
 
+from .safety import safe_entry_point, set_mod_logger  # noqa: E402
+set_mod_logger(logger)
+
 _has_greeted = False  # only greet once per game session, not after every travel
 
 
 @event_handler(CoreEvent.LOADING_SCREEN_LIFTED)
+@safe_entry_point
 def _say_hello(*args, **kwargs):
     global _has_greeted
     if _has_greeted:
@@ -35,3 +39,4 @@ def _say_hello(*args, **kwargs):
 
 # Phase 0 test command; importing the module registers it with the game.
 from . import rating_check  # noqa: F401
+from . import error_check  # noqa: F401

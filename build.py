@@ -26,8 +26,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         build = Path(tmp) / "src"
         shutil.copytree(str(SRC), str(build), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-        # legacy=True puts each .pyc next to its .py, which is the layout the game expects
-        if not compileall.compile_dir(str(build), legacy=True, quiet=1):
+        # legacy=True puts each .pyc next to its .py, which is the layout the game expects.
+        # ddir="" records clean relative paths (e.g. "DeeSimmer_custom_orders/safety.py")
+        # in the compiled files, instead of this PC's temp folder and Windows username.
+        # Error reports stay readable and private for every player.
+        if not compileall.compile_dir(str(build), ddir="", legacy=True, quiet=1):
             sys.exit("Compile failed; see the errors above.")
 
         out = MODS / MOD_FILE_NAME
