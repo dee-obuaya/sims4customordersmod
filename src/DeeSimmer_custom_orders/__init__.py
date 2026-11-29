@@ -19,6 +19,9 @@ logger = Logger("CustomOrders", mod_root, "custom_orders.log", version=VERSION)
 from .safety import safe_entry_point, set_mod_logger  # noqa: E402
 set_mod_logger(logger)
 
+from .storage import order_store  # noqa: E402
+order_store.init(logger)
+
 _has_greeted = False  # only greet once per game session, not after every travel
 
 
@@ -40,3 +43,4 @@ def _say_hello(*args, **kwargs):
 # Phase 0 test command; importing the module registers it with the game.
 from . import rating_check  # noqa: F401
 from . import error_check  # noqa: F401
+from . import order_debug  # noqa: F401
