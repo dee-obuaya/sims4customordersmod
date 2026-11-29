@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<!-- Resource: Snippet Tuning, group 00000000, instance BEC7B324B03524E4 -->
+<!-- Lot51 Core adds our interaction to every Sim (object tuning 14965, object_sim) without overriding it. -->
+<I c="TuningInjector" i="snippet" m="lot51_core.snippets.injector" n="DeeSimmer:CustomOrders_Snippet_TuningInjector" s="13747153357728195812">
+  <T n="minimum_core_version">1.43</T>
+  <L n="inject_by_object_tuning">
+    <U>
+      <T n="query">14965<!--object_sim--></T>
+      <L n="affordances">
+        <T>11491232689246309010<!--DeeSimmer:CustomOrders_Interaction_AskAboutCustomOrders--></T>
+      </L>
+    </U>
+  </L>
+</I>

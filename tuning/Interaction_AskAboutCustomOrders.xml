@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<!-- Resource: Interaction Tuning, group 00000000, instance 9F790F3F69E20A92 -->
+<I c="AskAboutCustomOrdersInteraction" i="interaction" m="DeeSimmer_custom_orders.interactions" n="DeeSimmer:CustomOrders_Interaction_AskAboutCustomOrders" s="11491232689246309010">
+  <T n="allow_autonomous">False</T>
+  <T n="allow_user_directed">True</T>
+  <T n="display_name">0x4E112219<!--Ask About Custom Orders--></T>
+</I>

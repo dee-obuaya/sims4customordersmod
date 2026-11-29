@@ -44,3 +44,4 @@ def _say_hello(*args, **kwargs):
 from . import rating_check  # noqa: F401
 from . import error_check  # noqa: F401
 from . import order_debug  # noqa: F401
+from . import interactions  # noqa: F401
