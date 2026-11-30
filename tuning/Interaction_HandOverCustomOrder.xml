@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<!-- Resource: Interaction Tuning, group 00000000, instance AF60587CB7663502 -->
+<I c="HandOverCustomOrderInteraction" i="interaction" m="DeeSimmer_custom_orders.pickup" n="DeeSimmer:CustomOrders_Interaction_HandOverCustomOrder" s="12637197847077729538">
+  <T n="allow_autonomous">False</T>
+  <T n="allow_user_directed">True</T>
+  <T n="display_name">0x96F7FDCB<!--Hand Over Custom Order--></T>
+</I>

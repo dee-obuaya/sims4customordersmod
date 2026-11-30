@@ -4,3 +4,4 @@ English string table (instance 002F6100818AE49D). Key -> Text
 0x55807B04  Don't Accept Custom Orders
 0xBE8D2761  Customers can place custom orders, like a cake for a special occasion, and come back to pick them up on a later day.
 0x4E112219  Ask About Custom Orders
+0x96F7FDCB  Hand Over Custom Order

@@ -7,11 +7,14 @@ comes with the pickup step.
 """
 import random
 
+from .matching import MatchRule
+
 
 class OrderableItem:
-    def __init__(self, key, name, min_price, max_price, weight=1):
-        self.key = key            # stable id saved in orders, e.g. "bakery.birthday_cake"
-        self.name = name          # shown to the player
+    def __init__(self, key, name, min_price, max_price, match, weight=1):
+        self.key = key            # stable id saved in orders: never change it once released
+        self.name = name          # shown to the player: safe to change any time
+        self.match = match        # MatchRule: which baked items count as this order
         self.min_price = min_price
         self.max_price = max_price
         self.weight = weight      # how often customers ask for it, relative to the others
@@ -30,10 +33,16 @@ BAKERY = BusinessProfile(
     key="bakery",
     name="Bakery",
     items=[
-        OrderableItem("bakery.birthday_cake", "Birthday Cake", 120, 220, weight=4),
-        OrderableItem("bakery.wedding_cake", "Wedding Cake", 300, 500, weight=1),
-        OrderableItem("bakery.fruit_pie", "Fruit Pie", 60, 110, weight=3),
-        OrderableItem("bakery.cupcake_platter", "Cupcake Platter", 80, 150, weight=3),
+        OrderableItem("bakery.birthday_cake", "Birthday Cake", 120, 220, weight=4,
+                      match=MatchRule(any_tags=["Func_Cake"])),
+        OrderableItem("bakery.wedding_cake", "Wedding Cake", 300, 500, weight=1,
+                      match=MatchRule(any_tags=["Func_WeddingCake_LargeAnim", "Func_WeddingCake_CupcakeTower"],
+                                      name_keywords=["weddingcake", "wedcake"])),
+        OrderableItem("bakery.fruit_pie", "Pie", 60, 110, weight=3,
+                      match=MatchRule(any_tags=["Food_Pie"])),
+        # Key kept from before the rename, so existing saved orders still resolve.
+        OrderableItem("bakery.cupcake_platter", "Cupcake Factory Platter", 80, 150, weight=3,
+                      match=MatchRule(any_tags=["Func_Recipe_Baking_CupcakeFactory"])),
     ],
     min_days=1,
     max_days=4,
