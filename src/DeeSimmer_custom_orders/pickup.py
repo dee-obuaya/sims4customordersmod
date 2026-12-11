@@ -13,6 +13,7 @@ from event_testing.results import TestResult
 from interactions.base.immediate_interaction import ImmediateSuperInteraction
 from lot51_core.utils.dialog import DialogHelper
 
+from .deadlines import GIVE_UP_HOURS, fail_order
 from .item_info import read_item
 from .matching import quality_rank
 from .profiles import find_item
@@ -83,6 +84,11 @@ def _hand_over(owner_sim, customer_sim):
     order = orders[0]  # the one due soonest
     item = find_item(order.item_key)
     item_name = item.name if item else order.item_key
+
+    # The hourly check may not have run yet: past the limit, the customer has already given up.
+    if (services.time_service().sim_now - DateAndTime(order.due_ticks)).in_hours() > GIVE_UP_HOURS:
+        fail_order(order, "customer gave up before pickup")
+        return
 
     matches = find_matching_items(owner_sim, order)
     if not matches:

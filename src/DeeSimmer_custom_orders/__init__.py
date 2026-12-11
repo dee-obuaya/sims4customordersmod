@@ -46,5 +46,7 @@ from . import error_check  # noqa: F401
 from . import order_debug  # noqa: F401
 from . import interactions  # noqa: F401
 from . import pickup  # noqa: F401
+from . import deadlines  # noqa: E402
+deadlines.set_logger(logger)
 from . import inventory_debug  # noqa: E402
 inventory_debug.set_logger(logger)

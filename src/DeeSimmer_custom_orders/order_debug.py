@@ -3,6 +3,7 @@ Phase 1 test commands for order storage. In the cheat console (Ctrl+Shift+C):
     customorders.add_test_order 2   -> adds a test order due in 2 Sim days
     customorders.list_orders        -> lists saved orders
     customorders.clear_orders       -> removes all orders (test use only)
+    customorders.make_overdue 3 49  -> makes order #3 49 hours overdue (test use only)
 """
 import services
 import sims4.commands
@@ -61,3 +62,23 @@ def _clear_orders(_connection=None):
     with guard("customorders.clear_orders"):
         order_store.clear()
         output("All orders removed. Save the game to make it permanent.")
+
+
+@sims4.commands.Command("customorders.make_overdue", command_type=sims4.commands.CommandType.Live)
+def _make_overdue(order_id: int, hours: int = 49, _connection=None):
+    """Test helper: move an order's due moment so it's `hours` in the past."""
+    output = sims4.commands.CheatOutput(_connection)
+    with guard("customorders.make_overdue"):
+        order = next((o for o in order_store.all_orders() if o.order_id == order_id), None)
+        if order is None:
+            output("No order #{}.".format(order_id))
+            return
+        if hours < 0 or hours > 24 * 14:
+            output("Hours must be between 0 and 336.")
+            return
+        now = services.time_service().sim_now
+        # The game can't subtract a TimeSpan from a DateAndTime (only add one), so
+        # measure one hour in ticks using addition and subtract plain numbers.
+        ticks_per_hour = (now + create_time_span(hours=1)).absolute_ticks() - now.absolute_ticks()
+        order.due_ticks = max(0, now.absolute_ticks() - hours * ticks_per_hour)
+        output("Order #{} is now {} hours overdue.".format(order_id, hours))

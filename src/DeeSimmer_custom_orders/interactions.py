@@ -14,6 +14,7 @@ from interactions.base.immediate_interaction import ImmediateSuperInteraction
 from sims4.localization import LocalizationHelperTuning
 from ui.ui_dialog import UiDialogOkCancel
 
+from .pickup import pending_orders_between
 from .profiles import BAKERY, generate_request
 from .safety import guard
 from .storage import order_store
@@ -73,6 +74,10 @@ class AskAboutCustomOrdersInteraction(ImmediateSuperInteraction):
                 return TestResult(False, "No open business here that accepts custom orders")
             if not is_valid_customer(target.sim_info, actor.sim_info):
                 return TestResult(False, "Not a possible customer")
+            if pending_orders_between(actor.sim_id, target.sim_id):
+                # One open order per customer: avoids confusing pickups and stops
+                # repeated asking from farming deposits.
+                return TestResult(False, "This customer already has an order in progress")
             return TestResult.TRUE
         return TestResult(False, "Error while testing; see custom_orders.log")
 
