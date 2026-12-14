@@ -49,7 +49,8 @@ def _show_business_rating(_connection=None):
         if manager is None:
             continue
         found_any = True
-        output("{}'s business: rating {} stars, open: {} (found by {})".format(
-            sim_info.full_name, manager.get_star_rating(), manager.is_open, how))
+        output("{}'s business: rating {} stars (hidden score {:.1f}), open: {} (found by {})".format(
+            sim_info.full_name, manager.get_star_rating(), getattr(manager, "_star_rating_value", -1),
+            manager.is_open, how))
     if not found_any:
         output("No Sim in this household has a small business.")

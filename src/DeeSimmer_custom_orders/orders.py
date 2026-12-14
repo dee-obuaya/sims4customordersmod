@@ -31,12 +31,23 @@ class Order:
         "status": str,
     }
 
+    # Added after release of format 1. Older saved orders lack them and get the default,
+    # and older versions of the mod simply ignore them, so no format bump is needed.
+    OPTIONAL_FIELDS = {
+        "resolved_ticks": (int, 0),       # when it was collected or failed; 0 = not yet
+        "reputation_change": (int, 0),    # points applied to the business's hidden score
+    }
+
     def __init__(self, **values):
         for name in self.FIELDS:
             setattr(self, name, values[name])
+        for name, (_, default) in self.OPTIONAL_FIELDS.items():
+            setattr(self, name, values.get(name, default))
 
     def to_dict(self):
-        return {name: getattr(self, name) for name in self.FIELDS}
+        data = {name: getattr(self, name) for name in self.FIELDS}
+        data.update({name: getattr(self, name) for name in self.OPTIONAL_FIELDS})
+        return data
 
     @classmethod
     def from_dict(cls, data):
@@ -53,6 +64,15 @@ class Order:
             if expected is str and not isinstance(value, str):
                 raise ValueError("field '{}' should be text".format(name))
             values[name] = value
+        for name, (expected, default) in cls.OPTIONAL_FIELDS.items():
+            value = data.get(name, default)
+            if isinstance(value, bool) or not isinstance(value, expected):
+                raise ValueError("field '{}' should be a whole number".format(name))
+            values[name] = value
+        if values["resolved_ticks"] < 0:
+            raise ValueError("field 'resolved_ticks' is negative")
+        if abs(values["reputation_change"]) > 100:
+            raise ValueError("field 'reputation_change' is out of range")
         if values["channel"] not in CHANNELS:
             raise ValueError("unknown channel '{}'".format(values["channel"]))
         if values["status"] not in STATUSES:

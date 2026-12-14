@@ -17,6 +17,8 @@ from .deadlines import GIVE_UP_HOURS, fail_order
 from .item_info import read_item
 from .matching import quality_rank
 from .profiles import find_item
+from .reputation import apply_to_order, describe
+from .reputation_rules import points_for_pickup
 from .safety import MOD_NAME, guard
 from .storage import order_store
 
@@ -120,14 +122,21 @@ def _hand_over(owner_sim, customer_sim):
         business.modify_funds(balance + tip, from_item_sold=False)
     order.status = "collected"
 
+    # 4. Reputation, applied last: if it fails, the sale is already complete.
+    excellent = quality_rank(chosen.quality_name) >= quality_rank("Quality_Excellent")
+    wanted = points_for_pickup(hours_late, excellent)
+    applied = 0
+    with guard("reputation for order #{}".format(order.order_id)):
+        applied = apply_to_order(order, business, wanted)
+
     if on_time:
         timing = "on time"
     else:
         days_late = int(hours_late // 24) + 1
         timing = "{} day{} late".format(days_late, "" if days_late == 1 else "s")
     tip_text = " plus a \u00a7{} tip".format(tip) if tip else ""
-    _notify(owner, "{} picked up the {} ({}) and paid the remaining \u00a7{}{}."
-            .format(customer.first_name, item_name, timing, balance, tip_text))
+    _notify(owner, "{} picked up the {} ({}) and paid the remaining \u00a7{}{}.{}"
+            .format(customer.first_name, item_name, timing, balance, tip_text, describe(applied, wanted)))
 
 
 def _get_owner_business(owner_sim_info):
